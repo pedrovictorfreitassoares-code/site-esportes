@@ -8,6 +8,12 @@
 <meta property="og:title" content="Esporte Total — Futebol sem parar">
 <meta property="og:description" content="Brasileirão e Europa todos os dias: notícias, tabelas e agenda do fim de semana.">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://pedrovictorfreitassoares-code.github.io/site-esportes/">
+<meta name="robots" content="index,follow">
+<meta property="og:url" content="https://pedrovictorfreitassoares-code.github.io/site-esportes/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Esporte Total","url":"https://pedrovictorfreitassoares-code.github.io/site-esportes/","inLanguage":"pt-BR","description":"Notícias diárias do Brasileirão Série A, Champions League, La Liga, Bundesliga, Premier League e Ligue 1."}</script>
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2300e676'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Arial' font-weight='900' text-anchor='middle' fill='%2304140a'%3EET%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -166,9 +172,26 @@ footer a:hover{color:var(--lime);transform:translateX(4px)}
   .vrow{grid-template-columns:78px 1fr 46px}
   .live-dot{display:none}
 }
+
+/* ===== v3 frontend (DESIGN.md) ===== */
+#progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:99;background:linear-gradient(90deg,var(--lime),var(--green),var(--cyan));box-shadow:0 0 14px rgba(0,230,118,.8)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;background-image:radial-gradient(rgba(255,255,255,.9) .6px,transparent .7px);background-size:4px 4px}
+.card,.match,.place{--mx:50%;--my:50%}
+.card::after,.match::before,.place::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent,var(--green)) 22%,transparent),transparent 65%);opacity:0;transition:opacity .35s}
+.card:hover::after,.match:hover::before,.place:hover::before{opacity:1}
+.card:hover{box-shadow:0 26px 54px rgba(0,0,0,.55),0 0 0 1px var(--accent,var(--green)),0 18px 44px color-mix(in srgb,var(--accent,var(--green)) 28%,transparent)}
+.hero h1 .fill{background-size:200% 100%;animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.feature{transform-style:preserve-3d;transition:transform .35s ease}
+.chip:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+#topBtn{position:fixed;right:18px;bottom:18px;z-index:60;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:var(--green);color:#04140a;font-size:22px;font-weight:1000;box-shadow:0 16px 36px rgba(0,230,118,.45);opacity:0;pointer-events:none;transition:.3s}
+#topBtn.show{opacity:1;pointer-events:auto}
+#topBtn:hover{background:var(--lime);transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div id="progress"></div>
 
 <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 
@@ -394,6 +417,19 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
   io.unobserve(e.target);
 }),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* v3: progress, spotlight, tilt, counters, top */
+const prog=document.querySelector('#progress'),topBtn=document.querySelector('#topBtn');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';topBtn.classList.toggle('show',h.scrollTop>700)},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+document.querySelectorAll('.card,.match,.place,.feature').forEach(el=>{
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  if(el.classList.contains('feature'))el.style.transform=`perspective(900px) rotateX(${((e.clientY-r.top)/r.height-.5)*-5}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*6}deg)`;});
+ el.addEventListener('pointerleave',()=>el.style.transform='');
+});
+document.querySelectorAll('.hstat b').forEach(el=>{const m=el.textContent.match(/^(\d+)(%?)$/);if(!m)return;const end=+m[1],suf=m[2];let t0=null;
+ const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(end*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);});
 </script>
+<button id="topBtn" aria-label="Voltar ao topo">↑</button>
 </body>
 </html>
