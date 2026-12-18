@@ -13,275 +13,189 @@
 <meta property="og:url" content="https://pedrovictorfreitassoares-code.github.io/site-esportes/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Esporte Total","url":"https://pedrovictorfreitassoares-code.github.io/site-esportes/","inLanguage":"pt-BR","description":"Notícias diárias do Brasileirão Série A, Champions League, La Liga, Bundesliga, Premier League e Ligue 1."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ff3d00'/%3E%3Ctext x='50' y='70' font-size='54' font-family='Arial Black' font-weight='900' text-anchor='middle' fill='white'%3EET%3C/text%3E%3C/svg%3E">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2300e676'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Arial' font-weight='900' text-anchor='middle' fill='%2304140a'%3EET%3C/text%3E%3C/svg%3E">
+<!-- Repositórios frontend usados de verdade (CDN oficial de cada projeto):
+     Tailwind CSS (tailwindlabs/tailwindcss) • GSAP + ScrollTrigger (greensock/GSAP)
+     Swiper (nolimits4web/swiper) • Lucide (lucide-icons/lucide) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{
+  colors:{ink:'#0a0a0a',paper:'#f4f1ea',fire:'#ff3d00',volt:'#d8ff3d',royal:'#1d3cff'},
+  fontFamily:{display:['Anton','Arial Black','sans-serif'],sans:['Archivo','system-ui','sans-serif']},
+  boxShadow:{brutal:'8px 8px 0 #0a0a0a',brutalSm:'5px 5px 0 #0a0a0a',brutalFire:'8px 8px 0 #ff3d00'}
+}}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 <style>
-:root{
-  --bg:#050f0a; --bg2:#071a10; --card:#0c2115; --card2:#0f2a1b;
-  --line:rgba(255,255,255,.09); --txt:#f4fbf6; --mut:#a7c4b2;
-  --green:#00e676; --green2:#00c853; --lime:#c6ff4d; --blue:#2f7bff;
-  --gold:#ffc233; --red:#ff4d5e; --purple:#9b6bff; --cyan:#25d5e8;
-  --r:22px; --shadow:0 24px 60px rgba(0,0,0,.5);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
-::selection{background:var(--green);color:#04140a}
-a{color:inherit}
-.wrap{width:min(1240px,92%);margin:0 auto}
-
-/* ---------- ticker ---------- */
-.ticker{background:var(--green);color:#04140a;overflow:hidden;white-space:nowrap;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
-.ticker-track{display:inline-block;padding:8px 0;animation:tick 38s linear infinite}
-.ticker:hover .ticker-track{animation-play-state:paused}
-.ticker span{margin:0 26px}
-.ticker b{background:#04140a;color:var(--green);border-radius:6px;padding:2px 8px;margin-right:8px}
-@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* ---------- header ---------- */
-header{position:sticky;top:0;z-index:50;background:rgba(5,15,10,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo-badge{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--lime),var(--green2));display:grid;place-items:center;font-weight:1000;font-size:19px;color:#04140a;box-shadow:0 10px 26px rgba(0,230,118,.35);transform:rotate(-4deg)}
-.logo-txt{line-height:.95}
-.logo-txt strong{font-size:24px;font-weight:1000;letter-spacing:-.02em;display:block}
-.logo-txt strong em{font-style:normal;color:var(--green)}
-.logo-txt small{color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-nav a{text-decoration:none;font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;color:var(--mut);transition:.25s}
-nav a:hover{color:#04140a;background:var(--green)}
-.live-dot{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--green);border:1px solid rgba(0,230,118,.4);padding:9px 14px;border-radius:999px}
-.live-dot i{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pulse 1.4s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,230,118,.55)}70%{box-shadow:0 0 0 10px rgba(0,230,118,0)}100%{box-shadow:0 0 0 0 rgba(0,230,118,0)}}
-
-/* ---------- hero ---------- */
-.hero{position:relative;padding:74px 0 56px;overflow:hidden;background:
-  radial-gradient(900px 480px at 88% -10%,rgba(0,230,118,.28),transparent 60%),
-  radial-gradient(700px 420px at -10% 110%,rgba(47,123,255,.30),transparent 60%),
-  linear-gradient(150deg,#062b18 0%,#071a10 45%,#0a1f4d 130%)}
-.hero::before{content:"";position:absolute;inset:0;background:
-  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 90px,transparent 90px 180px);
-  mask-image:linear-gradient(180deg,#000,transparent 92%)}
-.pitch{position:absolute;right:-160px;top:50%;transform:translateY(-50%);width:560px;height:560px;border:3px solid rgba(255,255,255,.14);border-radius:50%;pointer-events:none}
-.pitch::before{content:"";position:absolute;inset:110px;border:3px solid rgba(255,255,255,.10);border-radius:50%}
-.pitch::after{content:"";position:absolute;left:50%;top:-40px;bottom:-40px;width:3px;background:rgba(255,255,255,.10)}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .85fr;gap:44px;align-items:center}
-.kicker{display:inline-flex;align-items:center;gap:10px;background:rgba(0,230,118,.14);border:1px solid rgba(0,230,118,.45);color:var(--lime);font-weight:900;font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:9px 16px;border-radius:999px}
-.hero h1{font-size:clamp(52px,8.4vw,108px);line-height:.88;font-weight:1000;letter-spacing:-.03em;text-transform:uppercase;margin:22px 0 18px}
-.hero h1 .stroke{display:block;color:transparent;-webkit-text-stroke:2.5px var(--green)}
-.hero h1 .fill{display:block;background:linear-gradient(92deg,#fff 20%,var(--lime) 60%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{font-size:clamp(16px,2vw,20px);line-height:1.55;color:#d8efe0;max-width:600px}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:1000;font-size:15px;padding:16px 28px;border-radius:999px;transition:.25s;border:2px solid transparent}
-.btn-main{background:var(--green);color:#04140a;box-shadow:0 16px 38px rgba(0,230,118,.35)}
-.btn-main:hover{transform:translateY(-3px);background:var(--lime)}
-.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
-.btn-ghost:hover{border-color:var(--green);color:var(--green);transform:translateY(-3px)}
-.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.hstat{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:14px 18px;min-width:128px}
-.hstat b{font-size:26px;font-weight:1000;color:var(--lime);display:block;line-height:1}
-.hstat span{font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
-
-/* featured card */
-.feature{position:relative;background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:30px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
-.feature::before{content:"DESTAQUE DO DIA";position:absolute;top:-14px;left:26px;background:var(--gold);color:#231600;font-size:11px;font-weight:1000;letter-spacing:.16em;padding:7px 14px;border-radius:999px}
-.feature .tag{margin-top:8px}
-.feature h2{font-size:clamp(26px,3vw,36px);line-height:1.08;font-weight:1000;letter-spacing:-.02em;margin:12px 0}
-.feature p{color:#d8efe0;line-height:1.6}
-.versus{margin:24px 0 6px}
-.vrow{display:grid;grid-template-columns:96px 1fr 52px;align-items:center;gap:12px;margin:12px 0;font-weight:900}
-.vbar{height:16px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden}
-.vbar i{display:block;height:100%;width:0;border-radius:999px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.vbar .g{background:linear-gradient(90deg,var(--green2),var(--lime))}
-.vbar .r{background:linear-gradient(90deg,#c81e2b,var(--red))}
-.vpct{text-align:right;font-size:20px}
-.src-link{display:inline-flex;gap:8px;align-items:center;margin-top:18px;font-weight:900;color:var(--lime);text-decoration:none}
-.src-link:hover{text-decoration:underline}
-
-/* ---------- match strip ---------- */
-.matches{padding:34px 0 6px}
-.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:54px 0 24px;flex-wrap:wrap}
-.sec-head h2{font-size:clamp(30px,4.4vw,48px);font-weight:1000;letter-spacing:-.03em;text-transform:uppercase;line-height:.95}
-.sec-head h2 em{font-style:normal;color:var(--green)}
-.sec-head p{color:var(--mut);max-width:460px;line-height:1.55}
-.match-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.match{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative;overflow:hidden;transition:.3s}
-.match:hover{transform:translateY(-5px);border-color:rgba(0,230,118,.55)}
-.match::after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent,var(--green))}
-.match .when{font-size:12px;font-weight:1000;letter-spacing:.16em;text-transform:uppercase;color:var(--accent,var(--green))}
-.match h3{font-size:23px;font-weight:1000;margin:10px 0 8px;line-height:1.15}
-.match p{color:var(--mut);line-height:1.55;font-size:15px}
-.match .time{margin-top:16px;display:inline-block;background:rgba(255,255,255,.07);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-weight:900;font-size:13px}
-
-/* ---------- filters + news ---------- */
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
-.chip{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--mut);font-weight:900;font-size:13px;padding:11px 20px;border-radius:999px;transition:.25s;font-family:inherit}
-.chip:hover{color:#fff;border-color:var(--green)}
-.chip.on{background:var(--green);color:#04140a;border-color:var(--green)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
-.card{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative;overflow:hidden;transition:.3s;display:flex;flex-direction:column}
-.card::before{content:attr(data-num);position:absolute;right:14px;top:2px;font-size:84px;font-weight:1000;color:rgba(255,255,255,.05);line-height:1;pointer-events:none}
-.card:hover{transform:translateY(-6px);border-color:var(--accent,var(--green));box-shadow:0 22px 46px rgba(0,0,0,.45)}
-.tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:1000;letter-spacing:.16em;text-transform:uppercase;color:var(--accent,var(--green))}
-.tag::before{content:"";width:22px;height:3px;border-radius:3px;background:var(--accent,var(--green))}
-.card h3{font-size:22px;font-weight:1000;line-height:1.18;letter-spacing:-.01em;margin:14px 0 10px}
-.card p{color:var(--mut);line-height:1.6;font-size:15px;flex:1}
-.card .src-link{color:var(--accent,var(--lime));font-size:14px}
-.card.hide{display:none}
-
-/* ---------- brasileirao podium ---------- */
-.podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.place{border-radius:var(--r);padding:30px;border:1px solid var(--line);position:relative;overflow:hidden;background:linear-gradient(165deg,var(--card2),var(--card));transition:.3s}
-.place:hover{transform:translateY(-6px)}
-.place .pos{font-size:15px;font-weight:1000;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-.place h3{font-size:34px;font-weight:1000;margin:10px 0 4px}
-.place .pts{font-size:64px;font-weight:1000;line-height:1;color:var(--c,var(--green))}
-.place .pts small{font-size:16px;color:var(--mut);font-weight:800}
-.place p{color:var(--mut);line-height:1.55;margin-top:12px}
-.place .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.08);margin-top:18px;overflow:hidden}
-.place .bar i{display:block;height:100%;width:0;background:var(--c,var(--green));border-radius:999px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.place.champ{border-color:rgba(255,194,51,.6);background:linear-gradient(165deg,rgba(255,194,51,.16),var(--card))}
-.place.champ::after{content:"CAMPEÃO 2026";position:absolute;top:22px;right:-38px;transform:rotate(38deg);background:var(--gold);color:#231600;font-size:11px;font-weight:1000;letter-spacing:.14em;padding:7px 44px}
-
-/* ---------- ad ---------- */
-.ad{margin:56px auto 0;border:2px dashed rgba(255,255,255,.22);border-radius:var(--r);padding:34px;text-align:center;color:var(--mut);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;background:rgba(255,255,255,.02)}
-.ad b{color:var(--lime);display:block;font-size:16px;margin-bottom:6px}
-
-/* ---------- footer ---------- */
-footer{margin-top:70px;background:#030a06;border-top:1px solid var(--line);padding:56px 0 34px}
-.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
-footer h4{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-bottom:16px}
-footer p,footer a{color:var(--mut);line-height:1.7;text-decoration:none;font-size:15px}
-footer a{display:block;transition:.2s}
-footer a:hover{color:var(--lime);transform:translateX(4px)}
-.copy{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#6f8a7a;font-size:13px}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-.rv.in{opacity:1;transform:none}
-
-@media(max-width:920px){
-  .hero-grid{grid-template-columns:1fr}
-  .pitch{display:none}
-  .foot{grid-template-columns:1fr}
-  nav{display:none}
-  .hero{padding:52px 0 44px}
-}
-@media(max-width:520px){
-  .grid,.match-grid{grid-template-columns:1fr}
-  .vrow{grid-template-columns:78px 1fr 46px}
-  .live-dot{display:none}
-}
-
-/* ===== v3 frontend (DESIGN.md) ===== */
-#progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:99;background:linear-gradient(90deg,var(--lime),var(--green),var(--cyan));box-shadow:0 0 14px rgba(0,230,118,.8)}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;background-image:radial-gradient(rgba(255,255,255,.9) .6px,transparent .7px);background-size:4px 4px}
-.card,.match,.place{--mx:50%;--my:50%}
-.card::after,.match::before,.place::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent,var(--green)) 22%,transparent),transparent 65%);opacity:0;transition:opacity .35s}
-.card:hover::after,.match:hover::before,.place:hover::before{opacity:1}
-.card:hover{box-shadow:0 26px 54px rgba(0,0,0,.55),0 0 0 1px var(--accent,var(--green)),0 18px 44px color-mix(in srgb,var(--accent,var(--green)) 28%,transparent)}
-.hero h1 .fill{background-size:200% 100%;animation:shine 5s ease-in-out infinite}
-@keyframes shine{0%,100%{background-position:0 0}50%{background-position:100% 0}}
-.feature{transform-style:preserve-3d;transition:transform .35s ease}
-.chip:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
-#topBtn{position:fixed;right:18px;bottom:18px;z-index:60;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:var(--green);color:#04140a;font-size:22px;font-weight:1000;box-shadow:0 16px 36px rgba(0,230,118,.45);opacity:0;pointer-events:none;transition:.3s}
-#topBtn.show{opacity:1;pointer-events:auto}
-#topBtn:hover{background:var(--lime);transform:translateY(-3px)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+  html{scroll-behavior:smooth}
+  body{background:#f4f1ea;color:#0a0a0a;font-family:Archivo,system-ui,sans-serif;overflow-x:hidden}
+  ::selection{background:#ff3d00;color:#fff}
+  .display{font-family:Anton,'Arial Black',sans-serif;text-transform:uppercase;line-height:.88;letter-spacing:.01em}
+  .outline-txt{color:transparent;-webkit-text-stroke:3px #fff}
+  .outline-ink{color:transparent;-webkit-text-stroke:3px #0a0a0a}
+  /* marquee */
+  .marquee{overflow:hidden;white-space:nowrap}
+  .marquee-track{display:inline-block;animation:mq 26s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  /* hero */
+  .hero-img{position:absolute;inset:0;width:100%;height:118%;object-fit:cover;filter:saturate(1.15) contrast(1.05)}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.25) 40%,rgba(10,10,10,.88) 88%),linear-gradient(90deg,rgba(255,61,0,.35),transparent 55%)}
+  .grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;background-image:radial-gradient(rgba(255,255,255,.9) .6px,transparent .8px);background-size:4px 4px}
+  /* cards neo-brutalistas */
+  .ncard{background:#fff;border:3px solid #0a0a0a;box-shadow:8px 8px 0 #0a0a0a;transition:transform .22s,box-shadow .22s;position:relative;overflow:hidden}
+  .ncard:hover{transform:translate(-3px,-3px);box-shadow:12px 12px 0 var(--accent,#ff3d00)}
+  .ncard .ghost{position:absolute;right:6px;top:-14px;font-family:Anton,sans-serif;font-size:96px;color:rgba(10,10,10,.06);line-height:1;pointer-events:none}
+  .chip{border:3px solid #0a0a0a;background:#fff;font-weight:900;padding:9px 18px;cursor:pointer;transition:.18s;box-shadow:4px 4px 0 #0a0a0a}
+  .chip:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #0a0a0a}
+  .chip.on{background:#0a0a0a;color:#d8ff3d}
+  .card.hide{display:none}
+  .bar{height:18px;border:3px solid #0a0a0a;background:#fff;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+  /* swiper agenda */
+  .swiper{padding:10px 6px 46px!important}
+  .swiper-pagination-bullet{background:#0a0a0a!important;opacity:.25;width:12px;height:12px}
+  .swiper-pagination-bullet-active{background:#ff3d00!important;opacity:1}
+  .match-slide{height:auto}
+  .live-dot i{width:10px;height:10px;border-radius:50%;background:#ff3d00;display:inline-block;animation:pulse 1.3s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,61,0,.6)}70%{box-shadow:0 0 0 11px rgba(255,61,0,0)}100%{box-shadow:0 0 0 0 rgba(255,61,0,0)}}
+  #progress{position:fixed;top:0;left:0;height:6px;width:0;z-index:99;background:#ff3d00}
+  #topBtn{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border:3px solid #0a0a0a;background:#d8ff3d;font-weight:1000;font-size:22px;box-shadow:5px 5px 0 #0a0a0a;opacity:0;pointer-events:none;transition:.25s;cursor:pointer}
+  #topBtn.show{opacity:1;pointer-events:auto}
+  .rv{opacity:0}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1}}
 </style>
 </head>
 <body>
 <div id="progress"></div>
 
-<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+<!-- marquee topo -->
+<div class="marquee bg-ink text-white py-2 font-black text-sm uppercase tracking-wider" aria-hidden="true">
+  <div class="marquee-track" id="ticker"></div>
+</div>
 
-<header>
-  <div class="wrap head">
-    <a class="logo" href="#">
-      <span class="logo-badge">ET</span>
-      <span class="logo-txt"><strong>ESPORTE<em>TOTAL</em></strong><small>Brasileirão &amp; Europa</small></span>
+<!-- header -->
+<header class="sticky top-0 z-50 bg-paper/95 backdrop-blur border-b-[3px] border-ink">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+    <a href="#" class="flex items-center gap-3">
+      <span class="bg-fire text-white display text-2xl px-3 py-1 border-[3px] border-ink shadow-brutalSm -rotate-3">ET</span>
+      <span class="leading-none">
+        <strong class="display text-2xl sm:text-3xl block">Esporte<span class="text-fire">Total</span></strong>
+        <small class="font-black text-[11px] tracking-[.25em] uppercase">Brasileirão &amp; Europa</small>
+      </span>
     </a>
-    <nav>
-      <a href="#noticias">Notícias</a>
-      <a href="#brasileirao">Brasileirão</a>
-      <a href="#europa">Europa</a>
-      <a href="#agenda">Agenda</a>
+    <nav class="hidden lg:flex gap-2 font-black">
+      <a class="px-4 py-2 hover:bg-volt border-[3px] border-transparent hover:border-ink transition" href="#noticias">Notícias</a>
+      <a class="px-4 py-2 hover:bg-volt border-[3px] border-transparent hover:border-ink transition" href="#brasileirao">Brasileirão</a>
+      <a class="px-4 py-2 hover:bg-volt border-[3px] border-transparent hover:border-ink transition" href="#europa">Europa</a>
+      <a class="px-4 py-2 hover:bg-volt border-[3px] border-transparent hover:border-ink transition" href="#agenda">Agenda</a>
     </nav>
-    <span class="live-dot"><i></i>Atualizado 18/12/2026</span>
+    <span class="live-dot hidden sm:inline-flex items-center gap-2 font-black text-xs uppercase tracking-widest border-[3px] border-ink bg-white px-3 py-2 shadow-brutalSm"><i></i>18/12/2026</span>
   </div>
 </header>
 
-<section class="hero">
-  <div class="pitch"></div>
-  <div class="wrap hero-grid">
-    <div>
-      <span class="kicker">⚽ Atualizado hoje • 18 de dezembro de 2026</span>
-      <h1><span class="stroke">Futebol</span><span class="fill">Sem Parar.</span></h1>
-      <p class="lead">Brasileirão Série A, Champions League, La Liga, Bundesliga, Premier League e Ligue 1 — notícias todos os dias, só com fontes confiáveis e sem inventar placar.</p>
-      <div class="hero-cta">
-        <a class="btn btn-main" href="#noticias">Ver notícias de hoje ↓</a>
-        <a class="btn btn-ghost" href="#agenda">Agenda do fim de semana</a>
+<!-- HERO tela cheia com foto de estádio -->
+<section class="relative min-h-[92vh] flex items-end overflow-hidden grain bg-ink text-white">
+  <img class="hero-img" id="heroImg" src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1800&q=80&auto=format&fit=crop" alt="Estádio de futebol lotado à noite">
+  <div class="hero-shade"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full pt-28 pb-14">
+    <p class="hero-el inline-flex items-center gap-2 bg-volt text-ink font-black uppercase tracking-widest text-xs sm:text-sm px-4 py-2 border-[3px] border-ink shadow-brutalSm -rotate-1">
+      <i data-lucide="zap" class="w-4 h-4"></i> Atualizado hoje • 18 de dezembro de 2026
+    </p>
+    <h1 class="display mt-6 text-[19vw] sm:text-[15vw] lg:text-[11.5rem]">
+      <span class="hero-el block outline-txt">Futebol</span>
+      <span class="hero-el block">Sem <span class="text-fire">Parar</span><span class="text-volt">.</span></span>
+    </h1>
+    <div class="mt-8 grid lg:grid-cols-[1.2fr_.8fr] gap-8 items-end">
+      <div>
+        <p class="hero-el text-lg sm:text-xl font-semibold leading-relaxed max-w-2xl text-white/90">Brasileirão Série A, Champions League, La Liga, Bundesliga, Premier League e Ligue 1 — notícias todos os dias, só com fontes confiáveis e sem inventar placar.</p>
+        <div class="hero-el flex flex-wrap gap-4 mt-7">
+          <a href="#noticias" class="inline-flex items-center gap-2 bg-fire text-white font-black text-base px-7 py-4 border-[3px] border-white shadow-[8px_8px_0_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[11px_11px_0_#fff] transition">Ver notícias de hoje <i data-lucide="arrow-down" class="w-5 h-5"></i></a>
+          <a href="#agenda" class="inline-flex items-center gap-2 bg-white text-ink font-black text-base px-7 py-4 border-[3px] border-ink shadow-brutal hover:-translate-x-0.5 hover:-translate-y-0.5 transition"><i data-lucide="calendar-days" class="w-5 h-5"></i> Agenda do fim de semana</a>
+        </div>
+        <div class="hero-el grid grid-cols-2 sm:grid-cols-4 gap-3 mt-9 max-w-2xl">
+          <div class="bg-white text-ink border-[3px] border-ink shadow-brutalSm p-3"><b class="display text-3xl block" data-count="6">0</b><span class="text-[11px] font-black uppercase tracking-wider">Ligas cobertas</span></div>
+          <div class="bg-volt text-ink border-[3px] border-ink shadow-brutalSm p-3"><b class="display text-3xl block" data-count="82">0</b><span class="text-[11px] font-black uppercase tracking-wider">Pts do campeão</span></div>
+          <div class="bg-royal text-white border-[3px] border-ink shadow-brutalSm p-3"><b class="display text-3xl block" data-count="100" data-suffix="%">0</b><span class="text-[11px] font-black uppercase tracking-wider">Real na Champions</span></div>
+          <div class="bg-fire text-white border-[3px] border-ink shadow-brutalSm p-3"><b class="display text-3xl block">Diário</b><span class="text-[11px] font-black uppercase tracking-wider">Atualização</span></div>
+        </div>
       </div>
-      <div class="hero-stats">
-        <div class="hstat"><b>6</b><span>Ligas cobertas</span></div>
-        <div class="hstat"><b>82</b><span>Pts do campeão</span></div>
-        <div class="hstat"><b>100%</b><span>Real na Champions</span></div>
-        <div class="hstat"><b>Diário</b><span>Atualização</span></div>
-      </div>
-    </div>
 
-    <article class="feature rv">
-      <p class="tag" style="--accent:var(--gold)">Brasileirão • Hoje • UOL</p>
-      <h2>Palmeiras eleito o melhor time de 2026</h2>
-      <p>No Pesquisão UOL divulgado nesta sexta (18), o Verdão — campeão do Paulistão, da Libertadores e da Copa do Brasil — venceu a votação contra o Flamengo, campeão brasileiro.</p>
-      <div class="versus">
-        <div class="vrow"><span>Palmeiras</span><div class="vbar"><i class="g" data-w="72"></i></div><span class="vpct">72%</span></div>
-        <div class="vrow"><span>Flamengo</span><div class="vbar"><i class="r" data-w="28"></i></div><span class="vpct">28%</span></div>
-      </div>
-      <a class="src-link" href="https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/18/pesquisao-uol-palmeiras-supera-flamengo-e-vence-como-melhor-time-de-2026.ghtm" target="_blank" rel="noopener">Ler na fonte (UOL) →</a>
-    </article>
+      <!-- destaque do dia -->
+      <article class="hero-el bg-paper text-ink border-[3px] border-ink shadow-brutalFire p-6 sm:p-7 rotate-1">
+        <p class="inline-block bg-ink text-volt font-black uppercase tracking-widest text-xs px-3 py-1.5 -mt-10 mb-3 border-[3px] border-ink">★ Destaque do dia</p>
+        <p class="font-black uppercase tracking-widest text-xs text-fire">Brasileirão • Hoje • UOL</p>
+        <h2 class="display text-4xl sm:text-5xl mt-2">Palmeiras eleito o melhor time de 2026</h2>
+        <p class="mt-3 font-semibold leading-relaxed">No Pesquisão UOL divulgado nesta sexta (18), o Verdão — campeão do Paulistão, da Libertadores e da Copa do Brasil — venceu a votação contra o Flamengo, campeão brasileiro.</p>
+        <div class="mt-5 space-y-3 font-black">
+          <div class="grid grid-cols-[92px_1fr_52px] items-center gap-3"><span>Palmeiras</span><div class="bar"><i data-w="72" style="background:#00a651"></i></div><span class="display text-2xl text-right">72%</span></div>
+          <div class="grid grid-cols-[92px_1fr_52px] items-center gap-3"><span>Flamengo</span><div class="bar"><i data-w="28" style="background:#e30613"></i></div><span class="display text-2xl text-right">28%</span></div>
+        </div>
+        <a class="inline-flex items-center gap-2 mt-5 font-black underline decoration-fire decoration-4 underline-offset-4 hover:text-fire" href="https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/18/pesquisao-uol-palmeiras-supera-flamengo-e-vence-como-melhor-time-de-2026.ghtm" target="_blank" rel="noopener">Ler na fonte (UOL) <i data-lucide="arrow-up-right" class="w-5 h-5"></i></a>
+      </article>
+    </div>
   </div>
 </section>
 
-<main class="wrap">
+<!-- faixa marquee gigante -->
+<div class="marquee bg-fire text-white border-y-[3px] border-ink py-3" aria-hidden="true">
+  <div class="marquee-track display text-4xl sm:text-5xl" id="bigTicker"></div>
+</div>
 
-  <!-- agenda / próximos jogos -->
-  <section class="matches" id="agenda">
-    <div class="sec-head rv">
-      <h2>Agenda do<br><em>fim de semana</em></h2>
-      <p>Os jogos que movimentam a sexta, o sábado e o domingo nas principais ligas da Europa. Horários de Brasília.</p>
+<main class="max-w-7xl mx-auto px-4 sm:px-6">
+
+  <!-- AGENDA com Swiper -->
+  <section id="agenda" class="pt-16">
+    <div class="rv flex flex-wrap items-end justify-between gap-4 mb-6">
+      <h2 class="display text-6xl sm:text-7xl">Agenda do<br><span class="outline-ink">fim de semana</span></h2>
+      <p class="font-semibold max-w-sm leading-relaxed">Arrasta pro lado 👉 os jogos que movimentam sexta, sábado e domingo nas principais ligas da Europa. Horários de Brasília.</p>
     </div>
-    <div class="match-grid">
-      <article class="match rv" style="--accent:var(--red)">
-        <p class="when">Bundesliga • Hoje</p>
-        <h3>Bayern x Werder Bremen</h3>
-        <p>Dortmund lidera com 30 pontos; o Bayern é o 4º, com 26, e não termina 2026 na ponta. O Werder é o 7º, com 19.</p>
-        <span class="time">🕓 Hoje, 16h30 (Brasília)</span>
-      </article>
-      <article class="match rv" style="--accent:var(--purple)">
-        <p class="when">Premier League • Domingo</p>
-        <h3>Arsenal x Manchester United</h3>
-        <p>O líder contra o 19º, no Emirates. Arsenal tem 34 pontos, 6 à frente do City; o United soma apenas 11.</p>
-        <span class="time">🕜 Domingo (20), 13h30 (Brasília)</span>
-      </article>
-      <article class="match rv" style="--accent:var(--gold)">
-        <p class="when">La Liga • Fim de semana</p>
-        <h3>Barcelona x Real Sociedad</h3>
-        <p>Barça lidera com 48 pontos (16 vitórias em 17 jogos), 8 à frente do Real Madrid, que visita o Deportivo.</p>
-        <span class="time">📅 Rodada do fim de semana</span>
-      </article>
+    <div class="swiper" id="agendaSwiper">
+      <div class="swiper-wrapper">
+        <article class="swiper-slide match-slide"><div class="ncard h-full p-7" style="--accent:#e30613">
+          <p class="font-black uppercase tracking-widest text-xs" style="color:#e30613">Bundesliga • Hoje</p>
+          <h3 class="display text-5xl mt-3">Bayern x<br>Werder Bremen</h3>
+          <p class="mt-3 font-semibold leading-relaxed">Dortmund lidera com 30 pontos; o Bayern é o 4º, com 26, e não termina 2026 na ponta. O Werder é o 7º, com 19.</p>
+          <span class="inline-flex items-center gap-2 mt-5 bg-ink text-volt font-black px-4 py-2"><i data-lucide="clock" class="w-4 h-4"></i> Hoje, 16h30 (Brasília)</span>
+        </div></article>
+        <article class="swiper-slide match-slide"><div class="ncard h-full p-7" style="--accent:#6d28d9">
+          <p class="font-black uppercase tracking-widest text-xs" style="color:#6d28d9">Premier League • Domingo</p>
+          <h3 class="display text-5xl mt-3">Arsenal x<br>Man. United</h3>
+          <p class="mt-3 font-semibold leading-relaxed">O líder contra o 19º, no Emirates. Arsenal tem 34 pontos, 6 à frente do City; o United soma apenas 11.</p>
+          <span class="inline-flex items-center gap-2 mt-5 bg-ink text-volt font-black px-4 py-2"><i data-lucide="clock" class="w-4 h-4"></i> Domingo (20), 13h30 (Brasília)</span>
+        </div></article>
+        <article class="swiper-slide match-slide"><div class="ncard h-full p-7" style="--accent:#f59e0b">
+          <p class="font-black uppercase tracking-widest text-xs" style="color:#b45309">La Liga • Fim de semana</p>
+          <h3 class="display text-5xl mt-3">Barcelona x<br>Real Sociedad</h3>
+          <p class="mt-3 font-semibold leading-relaxed">Barça lidera com 48 pontos (16 vitórias em 17 jogos), 8 à frente do Real Madrid, que visita o Deportivo.</p>
+          <span class="inline-flex items-center gap-2 mt-5 bg-ink text-volt font-black px-4 py-2"><i data-lucide="calendar-days" class="w-4 h-4"></i> Rodada do fim de semana</span>
+        </div></article>
+        <article class="swiper-slide match-slide"><div class="ncard h-full p-7 bg-royal text-white" style="--accent:#1d3cff">
+          <p class="font-black uppercase tracking-widest text-xs text-volt">Champions League</p>
+          <h3 class="display text-5xl mt-3">Real 100%<br>18 pontos</h3>
+          <p class="mt-3 font-semibold leading-relaxed">Barcelona é o 2º com 15 e o PSG o 3º com 14 após a 6ª rodada da fase de liga. A competição volta em janeiro.</p>
+          <span class="inline-flex items-center gap-2 mt-5 bg-volt text-ink font-black px-4 py-2"><i data-lucide="trophy" class="w-4 h-4"></i> Volta em janeiro</span>
+        </div></article>
+      </div>
+      <div class="swiper-pagination"></div>
     </div>
   </section>
 
-  <div class="ad rv"><b>Espaço para anúncio</b>Google AdSense — após aprovação</div>
+  <div class="rv my-8 border-[3px] border-dashed border-ink/50 bg-white/60 p-8 text-center">
+    <b class="display text-2xl block">Espaço para anúncio</b>
+    <span class="font-black uppercase tracking-widest text-xs">Google AdSense — após aprovação</span>
+  </div>
 
-  <!-- notícias -->
-  <section id="noticias">
-    <div class="sec-head rv">
-      <h2>Últimas<br><em>notícias</em></h2>
-      <p>Filtre por liga e toque em “Fonte” para ler a matéria completa no veículo original.</p>
+  <!-- NOTÍCIAS -->
+  <section id="noticias" class="pt-10">
+    <div class="rv flex flex-wrap items-end justify-between gap-4 mb-6">
+      <h2 class="display text-6xl sm:text-7xl">Últimas<br><span class="text-fire">notícias</span></h2>
+      <p class="font-semibold max-w-sm leading-relaxed">Filtre por liga e toque em “Fonte” para ler a matéria completa no veículo original.</p>
     </div>
-    <div class="filters" id="filters">
+    <div class="flex flex-wrap gap-3 mb-8" id="filters">
       <button class="chip on" data-f="all">Todas</button>
       <button class="chip" data-f="Brasileirão">Brasileirão</button>
       <button class="chip" data-f="Champions League">Champions</button>
@@ -290,84 +204,110 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opac
       <button class="chip" data-f="Bundesliga">Bundesliga</button>
       <button class="chip" data-f="Ligue 1">Ligue 1</button>
     </div>
-    <div class="grid" id="news"></div>
+    <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-7" id="news"></div>
   </section>
 
-  <!-- brasileirao -->
-  <section id="brasileirao">
-    <div class="sec-head rv">
-      <h2>Brasileirão<br><em>Série A 2026</em></h2>
-      <p>Temporada encerrada em 2 de dezembro. A edição de 2027 está prevista para começar em 27 de janeiro.</p>
+  <!-- BRASILEIRÃO -->
+  <section id="brasileirao" class="pt-20">
+    <div class="rv flex flex-wrap items-end justify-between gap-4 mb-8">
+      <h2 class="display text-6xl sm:text-7xl">Brasileirão<br><span class="outline-ink">Série A 2026</span></h2>
+      <p class="font-semibold max-w-sm leading-relaxed">Temporada encerrada em 2 de dezembro. A edição de 2027 está prevista para começar em 27 de janeiro.</p>
     </div>
-    <div class="podium">
-      <article class="place champ rv" style="--c:var(--gold)">
-        <p class="pos">1º lugar</p><h3>Flamengo</h3>
-        <p class="pts">82<small> pontos</small></p>
-        <p>Campeão brasileiro de 2026, com a melhor campanha da temporada.</p>
-        <div class="bar"><i data-w="100"></i></div>
+    <div class="grid md:grid-cols-3 gap-7">
+      <article class="ncard rv p-7 md:-translate-y-4" style="--accent:#f5b301;background:#fff7d6">
+        <span class="absolute top-5 -right-10 rotate-[38deg] bg-[#f5b301] border-[3px] border-ink font-black text-xs uppercase tracking-widest px-12 py-1.5">Campeão 2026</span>
+        <p class="font-black uppercase tracking-widest text-xs">1º lugar 🏆</p>
+        <h3 class="display text-6xl mt-2">Flamengo</h3>
+        <p class="display text-8xl leading-none mt-3">82<small class="text-xl align-top"> pts</small></p>
+        <p class="mt-3 font-semibold">Campeão brasileiro de 2026, com a melhor campanha da temporada.</p>
+        <div class="bar mt-5"><i data-w="100" style="background:#f5b301"></i></div>
       </article>
-      <article class="place rv" style="--c:var(--green)">
-        <p class="pos">2º lugar</p><h3>Palmeiras</h3>
-        <p class="pts">75<small> pontos</small></p>
-        <p>Vice-campeão — e eleito o melhor time do ano no Pesquisão UOL, com 72% dos votos.</p>
-        <div class="bar"><i data-w="91"></i></div>
+      <article class="ncard rv p-7" style="--accent:#00a651">
+        <p class="font-black uppercase tracking-widest text-xs">2º lugar</p>
+        <h3 class="display text-6xl mt-2">Palmeiras</h3>
+        <p class="display text-8xl leading-none mt-3" style="color:#00a651">75<small class="text-xl align-top text-ink"> pts</small></p>
+        <p class="mt-3 font-semibold">Vice-campeão — e eleito o melhor time do ano no Pesquisão UOL, com 72% dos votos.</p>
+        <div class="bar mt-5"><i data-w="91" style="background:#00a651"></i></div>
       </article>
-      <article class="place rv" style="--c:var(--blue)">
-        <p class="pos">3º lugar</p><h3>Cruzeiro</h3>
-        <p class="pts">72<small> pontos</small></p>
-        <p>Fecha o pódio do Brasileirão 2026, dez pontos atrás do campeão.</p>
-        <div class="bar"><i data-w="88"></i></div>
+      <article class="ncard rv p-7" style="--accent:#1d3cff">
+        <p class="font-black uppercase tracking-widest text-xs">3º lugar</p>
+        <h3 class="display text-6xl mt-2">Cruzeiro</h3>
+        <p class="display text-8xl leading-none mt-3 text-royal">72<small class="text-xl align-top text-ink"> pts</small></p>
+        <p class="mt-3 font-semibold">Fecha o pódio do Brasileirão 2026, dez pontos atrás do campeão.</p>
+        <div class="bar mt-5"><i data-w="88" style="background:#1d3cff"></i></div>
       </article>
     </div>
-    <p style="margin-top:18px"><a class="src-link" href="https://golmob.com/blog/flamengo-campeao-brasileirao-2026-balanco-da-temporada" target="_blank" rel="noopener">Balanço da temporada na fonte →</a></p>
+    <p class="mt-6"><a class="inline-flex items-center gap-2 font-black underline decoration-fire decoration-4 underline-offset-4 hover:text-fire" href="https://golmob.com/blog/flamengo-campeao-brasileirao-2026-balanco-da-temporada" target="_blank" rel="noopener">Balanço da temporada na fonte <i data-lucide="arrow-up-right" class="w-5 h-5"></i></a></p>
   </section>
 
-  <!-- europa -->
-  <section id="europa">
-    <div class="sec-head rv">
-      <h2>Na<br><em>Europa</em></h2>
-      <p>Como estão as tabelas das cinco grandes ligas e da Champions League neste fim de ano.</p>
+  <!-- EUROPA -->
+  <section id="europa" class="pt-20 pb-4">
+    <div class="rv flex flex-wrap items-end justify-between gap-4 mb-8">
+      <h2 class="display text-6xl sm:text-7xl">Na <span class="text-royal">Europa</span></h2>
+      <p class="font-semibold max-w-sm leading-relaxed">Como estão as tabelas das cinco grandes ligas e da Champions League neste fim de ano.</p>
     </div>
-    <div class="grid" id="leagues"></div>
+    <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-7" id="leagues"></div>
   </section>
 
-  <div class="ad rv"><b>Espaço para anúncio</b>Afiliados / patrocínio local</div>
-
+  <div class="rv my-10 border-[3px] border-dashed border-ink/50 bg-white/60 p-8 text-center">
+    <b class="display text-2xl block">Espaço para anúncio</b>
+    <span class="font-black uppercase tracking-widest text-xs">Afiliados / patrocínio local</span>
+  </div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <a class="logo" href="#" style="margin-bottom:16px">
-          <span class="logo-badge">ET</span>
-          <span class="logo-txt"><strong>ESPORTE<em>TOTAL</em></strong><small>Brasileirão &amp; Europa</small></span>
-        </a>
-        <p>Conteúdo original atualizado todos os dias, sempre com a fonte citada. Nada de placar inventado: se está aqui, saiu em veículo confiável.</p>
-      </div>
-      <div>
-        <h4>Navegação</h4>
-        <a href="#noticias">Últimas notícias</a>
-        <a href="#brasileirao">Brasileirão Série A</a>
-        <a href="#europa">Ligas da Europa</a>
-        <a href="#agenda">Agenda do fim de semana</a>
-      </div>
-      <div>
-        <h4>Achadinhose</h4>
-        <a href="https://linktr.ee/pedrovictorfreitassoares" target="_blank" rel="noopener">Todos os links</a>
-        <a href="https://pedrovictorfreitassoares-code.github.io/achadinhose-site/" target="_blank" rel="noopener">Vitrine de achadinhos</a>
-        <a href="https://www.pinterest.com/pedrovictorfreitassoares/" target="_blank" rel="noopener">Pinterest</a>
+<!-- CTA faixa -->
+<section class="bg-ink text-white border-t-[3px] border-ink mt-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid lg:grid-cols-2 gap-8 items-center">
+    <h2 class="display text-6xl sm:text-7xl">Achadinhos<br><span class="text-volt">também tem.</span></h2>
+    <div>
+      <p class="font-semibold text-lg leading-relaxed text-white/85">Além do futebol: ofertas de casa, cozinha e tecnologia no Achadinhose, com link direto pro produto.</p>
+      <div class="flex flex-wrap gap-4 mt-6">
+        <a class="inline-flex items-center gap-2 bg-fire text-white font-black px-7 py-4 border-[3px] border-white shadow-[8px_8px_0_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 transition" href="https://linktr.ee/pedrovictorfreitassoares" target="_blank" rel="noopener"><i data-lucide="link" class="w-5 h-5"></i> Todos os links</a>
+        <a class="inline-flex items-center gap-2 bg-white text-ink font-black px-7 py-4 border-[3px] border-ink shadow-brutal hover:-translate-x-0.5 hover:-translate-y-0.5 transition" href="https://pedrovictorfreitassoares-code.github.io/achadinhose-site/" target="_blank" rel="noopener"><i data-lucide="shopping-bag" class="w-5 h-5"></i> Vitrine de achadinhos</a>
       </div>
     </div>
-    <div class="copy">
+  </div>
+</section>
+
+<footer class="bg-paper border-t-[3px] border-ink">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid md:grid-cols-3 gap-10">
+    <div>
+      <a href="#" class="flex items-center gap-3 mb-4">
+        <span class="bg-fire text-white display text-2xl px-3 py-1 border-[3px] border-ink shadow-brutalSm -rotate-3">ET</span>
+        <strong class="display text-3xl">Esporte<span class="text-fire">Total</span></strong>
+      </a>
+      <p class="font-semibold leading-relaxed">Conteúdo original atualizado todos os dias, sempre com a fonte citada. Nada de placar inventado: se está aqui, saiu em veículo confiável.</p>
+    </div>
+    <div>
+      <h4 class="font-black uppercase tracking-widest text-sm mb-4">Navegação</h4>
+      <a class="block font-bold py-1 hover:text-fire hover:translate-x-1 transition" href="#noticias">Últimas notícias</a>
+      <a class="block font-bold py-1 hover:text-fire hover:translate-x-1 transition" href="#brasileirao">Brasileirão Série A</a>
+      <a class="block font-bold py-1 hover:text-fire hover:translate-x-1 transition" href="#europa">Ligas da Europa</a>
+      <a class="block font-bold py-1 hover:text-fire hover:translate-x-1 transition" href="#agenda">Agenda do fim de semana</a>
+    </div>
+    <div>
+      <h4 class="font-black uppercase tracking-widest text-sm mb-4">Achadinhose</h4>
+      <a class="block font-bold py-1 hover:text-fire hover:translate-x-1 transition" href="https://linktr.ee/pedrovictorfreitassoares" target="_blank" rel="noopener">Todos os links</a>
+      <a class="block font-bold py-1 hover:text-fire hover:translate-x-1 transition" href="https://pedrovictorfreitassoares-code.github.io/achadinhose-site/" target="_blank" rel="noopener">Vitrine de achadinhos</a>
+      <a class="block font-bold py-1 hover:text-fire hover:translate-x-1 transition" href="https://www.pinterest.com/pedrovictorfreitassoares/" target="_blank" rel="noopener">Pinterest</a>
+    </div>
+  </div>
+  <div class="border-t-[3px] border-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap justify-between gap-3 text-sm font-bold">
       <span>Esporte Total © 2026 — Conteúdo original, fontes citadas.</span>
       <span>Monetização futura via AdSense, após tráfego e aprovação.</span>
     </div>
   </div>
 </footer>
 
+<button id="topBtn" aria-label="Voltar ao topo">↑</button>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <script>
-const COLORS={"Brasileirão":"#00e676","Champions League":"#2f7bff","Premier League":"#9b6bff","La Liga":"#ffc233","Bundesliga":"#ff4d5e","Ligue 1":"#25d5e8","Agenda do fim de semana":"#c6ff4d"};
+const COLORS={"Brasileirão":"#00a651","Champions League":"#1d3cff","Premier League":"#6d28d9","La Liga":"#f59e0b","Bundesliga":"#e30613","Ligue 1":"#0891b2","Agenda do fim de semana":"#ff3d00"};
 
 const news=[
 ["Brasileirão • Hoje","Palmeiras é eleito o melhor time de 2026 no Pesquisão UOL","72% dos votos contra 28% do Flamengo, campeão brasileiro, no resultado divulgado em 18/12/2026. O Verdão venceu Paulistão, Libertadores e Copa do Brasil.","https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/18/pesquisao-uol-palmeiras-supera-flamengo-e-vence-como-melhor-time-de-2026.ghtm"],
@@ -387,16 +327,21 @@ const leagues=[
 ["Ligue 1","PSG 35 pts; Marseille 26 após punição","OM perdeu 1 ponto na DNCG e segue em 2º, à frente do Paris FC (24).","https://www.footballclubdemarseille.fr/om-actualites/om-retrait-point-dncg-consequences-classement-ligue-1.html"]];
 
 const leagueOf=t=>Object.keys(COLORS).find(k=>t.startsWith(k))||"Brasileirão";
-const card=(n,i)=>`<article class="card rv" data-league="${leagueOf(n[0])}" data-num="${String(i+1).padStart(2,'0')}" style="--accent:${COLORS[leagueOf(n[0])]}">
-  <p class="tag">${n[0]}</p><h3>${n[1]}</h3><p>${n[2]}</p>
-  <a class="src-link" href="${n[3]}" target="_blank" rel="noopener">Fonte →</a></article>`;
+const card=(n,i)=>`<article class="ncard card rv p-7 flex flex-col" data-league="${leagueOf(n[0])}" style="--accent:${COLORS[leagueOf(n[0])]}">
+  <span class="ghost">${String(i+1).padStart(2,'0')}</span>
+  <p class="font-black uppercase tracking-widest text-xs" style="color:${COLORS[leagueOf(n[0])]}">■ ${n[0]}</p>
+  <h3 class="display text-3xl mt-3 leading-[.95]">${n[1]}</h3>
+  <p class="mt-3 font-semibold leading-relaxed flex-1">${n[2]}</p>
+  <a class="inline-flex items-center gap-2 mt-5 font-black underline decoration-4 underline-offset-4 hover:text-fire" style="text-decoration-color:${COLORS[leagueOf(n[0])]}" href="${n[3]}" target="_blank" rel="noopener">Fonte <i data-lucide="arrow-up-right" class="w-5 h-5"></i></a></article>`;
 
 document.querySelector('#news').innerHTML=news.map(card).join('');
 document.querySelector('#leagues').innerHTML=leagues.map(card).join('');
 
-/* ticker */
-const tickItems=news.map(n=>`<span><b>${n[0].split('•')[0].trim()}</b>${n[1]}</span>`).join('');
-document.querySelector('#ticker').innerHTML=tickItems+tickItems;
+/* tickers */
+const tick=news.map(n=>`<span class="mx-6"><span class="bg-fire px-2 py-0.5 mr-2">${n[0].split('•')[0].trim()}</span>${n[1]}</span>`).join('');
+document.querySelector('#ticker').innerHTML=tick+tick;
+const big=['Brasileirão','Champions League','Premier League','La Liga','Bundesliga','Ligue 1'].map(l=>`<span class="mx-5">${l} <span class="text-volt">✦</span></span>`).join('');
+document.querySelector('#bigTicker').innerHTML=big+big;
 
 /* filtros */
 document.querySelector('#filters').addEventListener('click',e=>{
@@ -404,32 +349,39 @@ document.querySelector('#filters').addEventListener('click',e=>{
   document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
   b.classList.add('on');
   const f=b.dataset.f;
-  document.querySelectorAll('#news .card').forEach(c=>{
-    c.classList.toggle('hide', f!=='all' && c.dataset.league!==f);
-  });
+  document.querySelectorAll('#news .card').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.league!==f));
+  if(window.ScrollTrigger)ScrollTrigger.refresh();
 });
 
-/* reveal + barras animadas */
-const io=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;
-  e.target.classList.add('in');
-  e.target.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');
-  io.unobserve(e.target);
-}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* Swiper (nolimits4web/swiper) */
+new Swiper('#agendaSwiper',{slidesPerView:1.08,spaceBetween:22,grabCursor:true,
+  pagination:{el:'.swiper-pagination',clickable:true},
+  breakpoints:{640:{slidesPerView:1.6},1024:{slidesPerView:2.4},1280:{slidesPerView:3}}});
 
-/* v3: progress, spotlight, tilt, counters, top */
+/* Lucide (lucide-icons/lucide) */
+lucide.createIcons();
+
+/* GSAP (greensock/GSAP) — entrada do hero, parallax e reveal */
+gsap.registerPlugin(ScrollTrigger);
+gsap.from('.hero-el',{y:60,opacity:0,duration:1,stagger:.12,ease:'power4.out',delay:.15});
+gsap.to('#heroImg',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'#heroImg',start:'top top',end:'bottom top',scrub:true}});
+document.querySelectorAll('.rv').forEach(el=>{
+  gsap.fromTo(el,{y:44,opacity:0},{y:0,opacity:1,duration:.85,ease:'power3.out',
+    scrollTrigger:{trigger:el,start:'top 88%'},
+    onStart:()=>el.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%')});
+});
+/* barras do destaque */
+setTimeout(()=>document.querySelectorAll('.hero-el [data-w]').forEach(b=>b.style.width=b.dataset.w+'%'),700);
+/* contadores */
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const end=+el.dataset.count,suf=el.dataset.suffix||'',obj={v:0};
+  gsap.to(obj,{v:end,duration:1.6,ease:'power2.out',delay:.6,onUpdate:()=>el.textContent=Math.round(obj.v)+suf});
+});
+
+/* progress + topo */
 const prog=document.querySelector('#progress'),topBtn=document.querySelector('#topBtn');
 addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';topBtn.classList.toggle('show',h.scrollTop>700)},{passive:true});
 topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
-document.querySelectorAll('.card,.match,.place,.feature').forEach(el=>{
- el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
-  if(el.classList.contains('feature'))el.style.transform=`perspective(900px) rotateX(${((e.clientY-r.top)/r.height-.5)*-5}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*6}deg)`;});
- el.addEventListener('pointerleave',()=>el.style.transform='');
-});
-document.querySelectorAll('.hstat b').forEach(el=>{const m=el.textContent.match(/^(\d+)(%?)$/);if(!m)return;const end=+m[1],suf=m[2];let t0=null;
- const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(end*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);});
 </script>
-<button id="topBtn" aria-label="Voltar ao topo">↑</button>
 </body>
 </html>
